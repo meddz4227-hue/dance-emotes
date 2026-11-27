@@ -1,24 +1,28 @@
-name: build
-on: [push, workflow_dispatch]
+name: probe
+on: [push]
 permissions:
   contents: write
 jobs:
-  build:
+  probe:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-      - run: chmod +x gradlew && ./gradlew build --no-daemon
-      - run: rm -f build/libs/*-sources.jar
-      - uses: actions/upload-artifact@v4
-        with:
-          name: dance-emotes-jar
-          path: build/libs/*.jar
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: v1.0.0
-          name: Dance Emotes 1.0.0 (Minecraft 1.21.11)
-          files: build/libs/*.jar
+        with: { distribution: temurin, java-version: 21 }
+      - run: chmod +x gradlew && ./gradlew compileJava --no-daemon -q
+      - name: probe
+        run: |
+          mkdir -p probe-out
+          J=$(find ~/.gradle .gradle -name "minecraft-merged*yarn*.jar" -o -name "minecraft-*named*.jar" 2>/dev/null | grep -v sources | head -1)
+          [ -z "$J" ] && J=$(find ~/.gradle .gradle -path "*minecraft*" -name "*.jar" -size +20M 2>/dev/null | grep -iv sources | head -1)
+          echo "$J" > probe-out/jar.txt
+          find ~/.gradle .gradle -name "*.jar" -path "*minecraft*" 2>/dev/null | head -50 >> probe-out/jar.txt
+          unzip -l "$J" | grep -iE "skin|PlayerListEntry|AbstractClientPlayer|ApiServices" > probe-out/classes.txt
+          AL=$(find ~/.gradle -name "authlib-*.jar" | head -1); echo "$AL" >> probe-out/jar.txt
+          for c in net.minecraft.client.network.AbstractClientPlayerEntity net.minecraft.client.network.PlayerListEntry net.minecraft.client.MinecraftClient; do javap -p -cp "$J" $c > probe-out/$c.txt 2>&1; done
+          for c in $(unzip -l "$J" | grep -iE "Skin[A-Za-z]*\.class|ApiServices" | awk '{print $4}' | sed 's/\.class$//; s#/#.#g'); do javap -p -cp "$J" "$c" > "probe-out/$c.txt" 2>&1; done
+          for c in com.mojang.authlib.GameProfile com.mojang.authlib.GameProfileRepository com.mojang.authlib.minecraft.MinecraftSessionService com.mojang.authlib.yggdrasil.ProfileResult com.mojang.authlib.minecraft.MinecraftProfileTexture; do javap -p -cp "$AL" $c > probe-out/$c.txt 2>&1; done
+      - run: |
+          git config user.name ci; git config user.email ci@x
+          git checkout --orphan probe-result
+          git rm -rfq . ; git add probe-out ; git commit -qm probe ; git push -f origin probe-result

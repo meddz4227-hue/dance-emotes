@@ -1,0 +1,12 @@
+Compiled from "AssetInfo.java"
+public final class net.minecraft.util.AssetInfo$SkinAssetInfo extends java.lang.Record implements net.minecraft.util.AssetInfo$TextureAsset {
+  private final net.minecraft.util.Identifier texturePath;
+  private final java.lang.String url;
+  public net.minecraft.util.AssetInfo$SkinAssetInfo(net.minecraft.util.Identifier, java.lang.String);
+  public net.minecraft.util.Identifier id();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public net.minecraft.util.Identifier texturePath();
+  public java.lang.String url();
+}

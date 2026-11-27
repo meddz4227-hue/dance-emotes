@@ -1,0 +1,29 @@
+Compiled from "TextureManager.java"
+public class net.minecraft.client.texture.TextureManager implements net.minecraft.resource.ResourceReloader,java.lang.AutoCloseable {
+  private static final org.slf4j.Logger LOGGER;
+  public static final net.minecraft.util.Identifier MISSING_IDENTIFIER;
+  private final java.util.Map<net.minecraft.util.Identifier, net.minecraft.client.texture.AbstractTexture> textures;
+  private final java.util.Set<net.minecraft.client.texture.TextureTickListener> tickListeners;
+  private final net.minecraft.resource.ResourceManager resourceContainer;
+  public net.minecraft.client.texture.TextureManager(net.minecraft.resource.ResourceManager);
+  public void registerTexture(net.minecraft.util.Identifier, net.minecraft.client.texture.ReloadableTexture);
+  private net.minecraft.client.texture.TextureContents loadTexture(net.minecraft.util.Identifier, net.minecraft.client.texture.ReloadableTexture);
+  public void registerTexture(net.minecraft.util.Identifier);
+  public void registerTexture(net.minecraft.util.Identifier, net.minecraft.client.texture.AbstractTexture);
+  private void closeTexture(net.minecraft.util.Identifier, net.minecraft.client.texture.AbstractTexture);
+  public net.minecraft.client.texture.AbstractTexture getTexture(net.minecraft.util.Identifier);
+  public void tick();
+  public void destroyTexture(net.minecraft.util.Identifier);
+  public void close();
+  public java.util.concurrent.CompletableFuture<java.lang.Void> reload(net.minecraft.resource.ResourceReloader$Store, java.util.concurrent.Executor, net.minecraft.resource.ResourceReloader$Synchronizer, java.util.concurrent.Executor);
+  public void dumpDynamicTextures(java.nio.file.Path);
+  private static net.minecraft.client.texture.TextureContents loadTexture(net.minecraft.resource.ResourceManager, net.minecraft.util.Identifier, net.minecraft.client.texture.ReloadableTexture) throws java.io.IOException;
+  private static net.minecraft.client.texture.TextureManager$ReloadedTexture reloadTexture(net.minecraft.resource.ResourceManager, net.minecraft.util.Identifier, net.minecraft.client.texture.ReloadableTexture, java.util.concurrent.Executor);
+  private static net.minecraft.client.texture.TextureContents method_65881(net.minecraft.resource.ResourceManager, net.minecraft.util.Identifier, net.minecraft.client.texture.ReloadableTexture);
+  private static void method_49718(java.nio.file.Path, net.minecraft.util.Identifier, net.minecraft.client.texture.AbstractTexture);
+  private void method_65880(java.util.List, java.lang.Void);
+  private static java.util.concurrent.CompletableFuture[] method_65874(int);
+  private static void method_65879(java.util.List, net.minecraft.resource.ResourceManager, java.util.concurrent.Executor, net.minecraft.util.Identifier, net.minecraft.client.texture.AbstractTexture);
+  private static java.lang.String method_68006();
+  static {};
+}

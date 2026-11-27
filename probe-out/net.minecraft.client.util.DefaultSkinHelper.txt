@@ -1,0 +1,11 @@
+Compiled from "DefaultSkinHelper.java"
+public class net.minecraft.client.util.DefaultSkinHelper {
+  private static final net.minecraft.entity.player.SkinTextures[] SKINS;
+  public net.minecraft.client.util.DefaultSkinHelper();
+  public static net.minecraft.util.Identifier getTexture();
+  public static net.minecraft.entity.player.SkinTextures getSteve();
+  public static net.minecraft.entity.player.SkinTextures getSkinTextures(java.util.UUID);
+  public static net.minecraft.entity.player.SkinTextures getSkinTextures(com.mojang.authlib.GameProfile);
+  private static net.minecraft.entity.player.SkinTextures createSkinTextures(java.lang.String, net.minecraft.entity.player.PlayerSkinType);
+  static {};
+}

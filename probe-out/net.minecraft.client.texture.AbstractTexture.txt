@@ -1,0 +1,11 @@
+Compiled from "AbstractTexture.java"
+public abstract class net.minecraft.client.texture.AbstractTexture implements java.lang.AutoCloseable {
+  protected com.mojang.blaze3d.textures.GpuTexture glTexture;
+  protected com.mojang.blaze3d.textures.GpuTextureView glTextureView;
+  protected net.minecraft.client.gl.GpuSampler sampler;
+  public net.minecraft.client.texture.AbstractTexture();
+  public void close();
+  public com.mojang.blaze3d.textures.GpuTexture getGlTexture();
+  public com.mojang.blaze3d.textures.GpuTextureView getGlTextureView();
+  public net.minecraft.client.gl.GpuSampler getSampler();
+}

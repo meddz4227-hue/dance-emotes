@@ -1,0 +1,4 @@
+Compiled from "AssetInfo.java"
+public interface net.minecraft.util.AssetInfo$TextureAsset extends net.minecraft.util.AssetInfo {
+  public abstract net.minecraft.util.Identifier texturePath();
+}

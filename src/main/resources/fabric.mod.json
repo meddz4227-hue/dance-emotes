@@ -1,21 +1,13 @@
 {
   "schemaVersion": 1,
-  "id": "danceemotes",
+  "id": "skinchanger",
   "version": "${version}",
-  "name": "Dance Emotes",
-  "description": "Essential-style dance emotes. Press B to open the emote wheel.",
+  "name": "Skin Changer",
+  "description": "Use any premium player's skin (like on NameMC) on any server, including offline/cracked ones. Press K.",
   "authors": ["You"],
   "license": "MIT",
-  "environment": "*",
-  "entrypoints": {
-    "main": ["com.dance.emotes.DanceEmotes"],
-    "client": ["com.dance.emotes.client.DanceEmotesClient"]
-  },
-  "mixins": ["danceemotes.mixins.json"],
-  "depends": {
-    "fabricloader": ">=0.18.0",
-    "minecraft": "~1.21.11",
-    "java": ">=21",
-    "fabric-api": "*"
-  }
+  "environment": "client",
+  "entrypoints": { "client": ["com.skin.changer.SkinChangerClient"] },
+  "mixins": ["skinchanger.mixins.json"],
+  "depends": { "fabricloader": ">=0.18.0", "minecraft": "~1.21.11", "java": ">=21", "fabric-api": "*" }
 }

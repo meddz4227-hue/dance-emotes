@@ -5,4 +5,4 @@ pluginManagement {
         gradlePluginPortal()
     }
 }
-rootProject.name = 'dance-emotes'
+rootProject.name = 'skin-changer'

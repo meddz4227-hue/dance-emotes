@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "id": "skinchanger",
+  "version": "${version}",
+  "name": "Skin Changer",
+  "description": "Use any premium player's skin (like on NameMC) on any server, including offline/cracked ones. Press K.",
+  "authors": ["You"],
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": { "client": ["com.skin.changer.SkinChangerClient"] },
+  "mixins": ["skinchanger.mixins.json"],
+  "depends": { "fabricloader": ">=0.20.0", "minecraft": "~26.1.2", "java": ">=25", "fabric-api": "*" }
+}

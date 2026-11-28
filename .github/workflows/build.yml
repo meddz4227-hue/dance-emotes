@@ -14,11 +14,8 @@ jobs:
           CP=$(tr '\n' ':' < cp.txt)
           for j in $(cat cp.txt); do unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done | sed 's/\.class$//; s#/#.#g' > out/allclasses.txt
           for c in $(cat classes.txt); do javap -p -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
-          mkdir -p nested; FA=$(grep fabric-api- cp.txt); unzip -q -o "$FA" 'META-INF/jars/*' -d nested; ls nested/META-INF/jars > out/nested.txt
-          for j in nested/META-INF/jars/*.jar; do unzip -l "$j" | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done | sed 's/\.class$//; s#/#.#g' >> out/allclasses.txt
-          CP="$CP:$(ls nested/META-INF/jars/*.jar | tr '\n' ':')"
-          grep -E "fabricmc\.fabric\.api\.(client\.keybinding|client\.keymapping|client\.keymapping|networking|client\.networking|client\.event\.lifecycle|client\.command)" out/allclasses.txt > out/fabric.txt || true
-          for c in $(cat out/fabric.txt | grep -vE "impl|mixin"); do javap -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
+          for m in key-mapping-api networking-api lifecycle-events; do unzip -l $(grep "fabric-$m" cp.txt) | awk '{print $4}' | grep class >> out/fabric.txt; done
+          for c in net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking 'net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context' net.fabricmc.fabric.api.networking.v1.PlayerLookup net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking 'net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking$Context' net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents net.minecraft.client.multiplayer.ClientLevel net.minecraft.world.level.Level net.minecraft.world.level.LevelReader net.minecraft.world.level.LevelAccessor net.minecraft.world.level.LevelTimeAccess; do javap -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
       - run: |
           git config user.name ci; git config user.email ci@x
           git checkout --orphan probe26-result; git rm -rfq --cached . ; git add out; git commit -qm r; git push -f origin probe26-result

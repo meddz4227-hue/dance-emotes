@@ -1,0 +1,7 @@
+Compiled from "ServerPlayNetworking.java"
+public interface net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking$Context {
+  public abstract net.minecraft.server.MinecraftServer server();
+  public abstract net.minecraft.server.level.ServerPlayer player();
+  public abstract net.fabricmc.fabric.api.networking.v1.PacketSender responseSender();
+  public default net.fabricmc.fabric.api.networking.v1.context.PacketContext packetContext();
+}

@@ -1,0 +1,8 @@
+Compiled from "RegistryFriendlyByteBuf.java"
+public class net.minecraft.network.RegistryFriendlyByteBuf extends net.minecraft.network.FriendlyByteBuf {
+  private final net.minecraft.core.RegistryAccess registryAccess;
+  public net.minecraft.network.RegistryFriendlyByteBuf(io.netty.buffer.ByteBuf, net.minecraft.core.RegistryAccess);
+  public net.minecraft.core.RegistryAccess registryAccess();
+  public static java.util.function.Function<io.netty.buffer.ByteBuf, net.minecraft.network.RegistryFriendlyByteBuf> decorator(net.minecraft.core.RegistryAccess);
+  private static net.minecraft.network.RegistryFriendlyByteBuf lambda$decorator$0(net.minecraft.core.RegistryAccess, io.netty.buffer.ByteBuf);
+}

@@ -1,0 +1,21 @@
+name: probe26
+on: [push]
+permissions: { contents: write }
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 25 }
+      - run: chmod +x gradlew && ./gradlew compileJava cp --no-daemon -q
+      - run: |
+          mkdir -p out; cp cp.txt out/
+          CP=$(tr '\n' ':' < cp.txt)
+          for j in $(cat cp.txt); do unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done | sed 's/\.class$//; s#/#.#g' > out/allclasses.txt
+          for c in $(cat classes.txt); do javap -p -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
+          grep -E "fabricmc\.fabric\.api\.(client\.keybinding|client\.keymapping|networking|client\.networking|client\.event\.lifecycle|client\.command)" out/allclasses.txt > out/fabric.txt || true
+          for c in $(cat out/fabric.txt | grep -vE "impl|mixin"); do javap -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
+      - run: |
+          git config user.name ci; git config user.email ci@x
+          git checkout --orphan probe26-result; git rm -rfq --cached . ; git add out; git commit -qm r; git push -f origin probe26-result

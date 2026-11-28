@@ -14,7 +14,10 @@ jobs:
           CP=$(tr '\n' ':' < cp.txt)
           for j in $(cat cp.txt); do unzip -l "$j" 2>/dev/null | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done | sed 's/\.class$//; s#/#.#g' > out/allclasses.txt
           for c in $(cat classes.txt); do javap -p -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
-          grep -E "fabricmc\.fabric\.api\.(client\.keybinding|client\.keymapping|networking|client\.networking|client\.event\.lifecycle|client\.command)" out/allclasses.txt > out/fabric.txt || true
+          mkdir -p nested; FA=$(grep fabric-api- cp.txt); unzip -q -o "$FA" 'META-INF/jars/*' -d nested; ls nested/META-INF/jars > out/nested.txt
+          for j in nested/META-INF/jars/*.jar; do unzip -l "$j" | awk '{print $4}' | grep '\.class$' | grep -v '\$' ; done | sed 's/\.class$//; s#/#.#g' >> out/allclasses.txt
+          CP="$CP:$(ls nested/META-INF/jars/*.jar | tr '\n' ':')"
+          grep -E "fabricmc\.fabric\.api\.(client\.keybinding|client\.keymapping|client\.keymapping|networking|client\.networking|client\.event\.lifecycle|client\.command)" out/allclasses.txt > out/fabric.txt || true
           for c in $(cat out/fabric.txt | grep -vE "impl|mixin"); do javap -cp "$CP" "$c" > "out/$c.txt" 2>&1 || true; done
       - run: |
           git config user.name ci; git config user.email ci@x

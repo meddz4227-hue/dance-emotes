@@ -51,7 +51,7 @@ public final class SkinManager {
                 if (p == null) throw new RuntimeException("no profile");
                 return p;
             })
-            .thenCompose(profile -> mc.getSkinProvider().fetchPlayerSkin(profile))
+            .thenCompose(profile -> mc.getSkinManager().get(profile))
             .whenComplete((opt, err) -> mc.execute(() -> {
                 if (err != null || opt == null || opt.isEmpty()) {
                     status.accept("§cCould not load skin for " + clean);

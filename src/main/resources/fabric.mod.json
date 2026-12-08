@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "id": "devnovmusic",
+  "version": "0.1.0",
+  "name": "DevNov Music",
+  "authors": ["Dev Nov - Mehdi"],
+  "environment": "client",
+  "entrypoints": { "client": ["com.devnov.music.MusicMod"] },
+  "depends": { "minecraft": "~1.21.11", "fabricloader": ">=0.16.0", "fabric-api": "*", "java": ">=21" }
+}

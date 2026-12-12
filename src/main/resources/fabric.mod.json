@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "dragboost",
+  "version": "${version}",
+  "name": "DragBoost",
+  "description": "Multiplies your real drag clicks (singleplayer only). Not an auto clicker.",
+  "license": "MIT",
+  "environment": "client",
+  "entrypoints": {
+    "client": ["com.example.dragboost.DragBoostClient"]
+  },
+  "mixins": ["dragboost.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.18.0",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

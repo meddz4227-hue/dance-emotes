@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_gear",
+  "version": "${version}",
+  "name": "Ottoman Gear - العدة العثمانية",
+  "description": "Ottoman look for your tools and weapons, client side only. Press F12 for the menu.",
+  "authors": ["عبدو سكورب اند ديفنوف"],
+  "license": "MIT",
+  "icon": "assets/custom_gear/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.abdou.customgear.CustomGearClient"] },
+  "mixins": ["custom_gear.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.0",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

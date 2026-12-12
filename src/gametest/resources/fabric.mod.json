@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "id": "custom_gear_test",
+  "version": "1.0.0",
+  "name": "Custom Gear Test",
+  "environment": "client",
+  "entrypoints": { "fabric-client-gametest": ["com.abdou.customgear.test.GearTest"] }
+}

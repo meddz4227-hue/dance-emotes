@@ -1,7 +1,7 @@
 name: build ottoman gear
 on: [push, workflow_dispatch]
 permissions:
-  contents: write
+  contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,21 +14,10 @@ jobs:
         with: { gradle-version: 9.5.1 }
       - name: Build
         run: |
-          set -o pipefail
-          mkdir -p ci
-          gradle build --no-daemon 2>&1 | tee ci/build.log
+          gradle build --no-daemon
       - name: Play test
         run: |
-          set -o pipefail
-          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --no-daemon 2>&1 | tee ci/test.log
+          xvfb-run -a -s "-screen 0 1280x720x24" gradle runClientGameTest --no-daemon
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: custom-gear, path: build/libs/*.jar }
-      - name: Save results
-        if: always()
-        run: |
-          mkdir -p dist ci/screenshots
-          cp build/libs/custom-gear-*.jar dist/ || true
-          find build -path '*screenshots*' -name '*.png' -exec cp {} ci/screenshots/ \; || true
-          git config user.name ci && git config user.email ci@users.noreply.github.com
-          git add -f ci dist && git commit -m "build results" && git push

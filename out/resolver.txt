@@ -1,0 +1,151 @@
+Compiled from "ItemModelResolver.java"
+public class net.minecraft.client.renderer.item.ItemModelResolver {
+  private final net.minecraft.client.resources.model.ModelManager modelManager;
+
+  public net.minecraft.client.renderer.item.ItemModelResolver(net.minecraft.client.resources.model.ModelManager);
+    Code:
+         0: aload_0
+         1: invokespecial #17                 // Method java/lang/Object."<init>":()V
+         4: aload_0
+         5: aload_1
+         6: putfield      #19                 // Field modelManager:Lnet/minecraft/client/resources/model/ModelManager;
+         9: return
+
+  private net.minecraft.client.renderer.item.ClientItem$Properties getItemProperties(net.minecraft.resources.Identifier);
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field modelManager:Lnet/minecraft/client/resources/model/ModelManager;
+         4: aload_1
+         5: invokevirtual #28                 // Method net/minecraft/client/resources/model/ModelManager.getItemProperties:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ClientItem$Properties;
+         8: areturn
+
+  private net.minecraft.client.renderer.item.ItemModel getItemModel(net.minecraft.resources.Identifier);
+    Code:
+         0: aload_0
+         1: getfield      #19                 // Field modelManager:Lnet/minecraft/client/resources/model/ModelManager;
+         4: aload_1
+         5: invokevirtual #33                 // Method net/minecraft/client/resources/model/ModelManager.getItemModel:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ItemModel;
+         8: areturn
+
+  public void updateForLiving(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.entity.LivingEntity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokevirtual #45                 // Method net/minecraft/world/entity/LivingEntity.level:()Lnet/minecraft/world/level/Level;
+         9: aload         4
+        11: aload         4
+        13: invokevirtual #49                 // Method net/minecraft/world/entity/LivingEntity.getId:()I
+        16: aload_3
+        17: invokevirtual #54                 // Method net/minecraft/world/item/ItemDisplayContext.ordinal:()I
+        20: iadd
+        21: invokevirtual #58                 // Method updateForTopItem:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/ItemOwner;I)V
+        24: return
+
+  public void updateForNonLiving(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.entity.Entity);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokevirtual #67                 // Method net/minecraft/world/entity/Entity.level:()Lnet/minecraft/world/level/Level;
+         9: aload         4
+        11: aload         4
+        13: invokevirtual #68                 // Method net/minecraft/world/entity/Entity.getId:()I
+        16: invokevirtual #58                 // Method updateForTopItem:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/ItemOwner;I)V
+        19: return
+
+  public void updateForTopItem(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.level.Level, net.minecraft.world.entity.ItemOwner, int);
+    Code:
+         0: aload_1
+         1: invokevirtual #77                 // Method net/minecraft/client/renderer/item/ItemStackRenderState.clear:()V
+         4: aload_2
+         5: invokevirtual #83                 // Method net/minecraft/world/item/ItemStack.isEmpty:()Z
+         8: ifne          29
+        11: aload_1
+        12: aload_3
+        13: putfield      #85                 // Field net/minecraft/client/renderer/item/ItemStackRenderState.displayContext:Lnet/minecraft/world/item/ItemDisplayContext;
+        16: aload_0
+        17: aload_1
+        18: aload_2
+        19: aload_3
+        20: aload         4
+        22: aload         5
+        24: iload         6
+        26: invokevirtual #88                 // Method appendItemLayers:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/ItemOwner;I)V
+        29: return
+
+  public void appendItemLayers(net.minecraft.client.renderer.item.ItemStackRenderState, net.minecraft.world.item.ItemStack, net.minecraft.world.item.ItemDisplayContext, net.minecraft.world.level.Level, net.minecraft.world.entity.ItemOwner, int);
+    Code:
+         0: aload_2
+         1: getstatic     #97                 // Field net/minecraft/core/component/DataComponents.ITEM_MODEL:Lnet/minecraft/core/component/DataComponentType;
+         4: invokevirtual #101                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+         7: checkcast     #103                // class net/minecraft/resources/Identifier
+        10: astore        7
+        12: aload         7
+        14: ifnonnull     18
+        17: return
+        18: aload_1
+        19: aload_0
+        20: aload         7
+        22: invokevirtual #104                // Method getItemProperties:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ClientItem$Properties;
+        25: invokevirtual #107                // Method net/minecraft/client/renderer/item/ClientItem$Properties.oversizedInGui:()Z
+        28: invokevirtual #111                // Method net/minecraft/client/renderer/item/ItemStackRenderState.setOversizedInGui:(Z)V
+        31: aload_0
+        32: aload         7
+        34: invokevirtual #112                // Method getItemModel:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ItemModel;
+        37: aload_1
+        38: aload_2
+        39: aload_0
+        40: aload_3
+        41: aload         4
+        43: instanceof    #114                // class net/minecraft/client/multiplayer/ClientLevel
+        46: ifeq          61
+        49: aload         4
+        51: checkcast     #114                // class net/minecraft/client/multiplayer/ClientLevel
+        54: astore        8
+        56: aload         8
+        58: goto          62
+        61: aconst_null
+        62: aload         5
+        64: iload         6
+        66: invokeinterface #124,  8          // InterfaceMethod net/minecraft/client/renderer/item/ItemModel.update:(Lnet/minecraft/client/renderer/item/ItemStackRenderState;Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/client/renderer/item/ItemModelResolver;Lnet/minecraft/world/item/ItemDisplayContext;Lnet/minecraft/client/multiplayer/ClientLevel;Lnet/minecraft/world/entity/ItemOwner;I)V
+        71: return
+
+  public boolean shouldPlaySwapAnimation(net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: getstatic     #97                 // Field net/minecraft/core/component/DataComponents.ITEM_MODEL:Lnet/minecraft/core/component/DataComponentType;
+         4: invokevirtual #101                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+         7: checkcast     #103                // class net/minecraft/resources/Identifier
+        10: astore_2
+        11: aload_2
+        12: ifnonnull     17
+        15: iconst_1
+        16: ireturn
+        17: aload_0
+        18: aload_2
+        19: invokevirtual #104                // Method getItemProperties:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ClientItem$Properties;
+        22: invokevirtual #132                // Method net/minecraft/client/renderer/item/ClientItem$Properties.handAnimationOnSwap:()Z
+        25: ireturn
+
+  public float swapAnimationScale(net.minecraft.world.item.ItemStack);
+    Code:
+         0: aload_1
+         1: getstatic     #97                 // Field net/minecraft/core/component/DataComponents.ITEM_MODEL:Lnet/minecraft/core/component/DataComponentType;
+         4: invokevirtual #101                // Method net/minecraft/world/item/ItemStack.get:(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;
+         7: checkcast     #103                // class net/minecraft/resources/Identifier
+        10: astore_2
+        11: aload_2
+        12: ifnonnull     17
+        15: fconst_1
+        16: freturn
+        17: aload_0
+        18: aload_2
+        19: invokevirtual #104                // Method getItemProperties:(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/item/ClientItem$Properties;
+        22: invokevirtual #137                // Method net/minecraft/client/renderer/item/ClientItem$Properties.swapAnimationScale:()F
+        25: freturn
+}

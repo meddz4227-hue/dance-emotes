@@ -18,7 +18,7 @@ public class GearTest implements FabricClientGameTest {
             for (int i = 0; i < hotbar.length; i++) {
                 game.getServer().runCommand("item replace entity @a hotbar." + i + " with minecraft:" + hotbar[i]);
             }
-            context.waitTicks(60);
+            context.waitTicks(300);
             context.takeScreenshot("1-sword-in-hand");
 
             context.getInput().pressKey(InputConstants.KEY_F12);
@@ -33,6 +33,17 @@ public class GearTest implements FabricClientGameTest {
             context.getInput().pressKey(InputConstants.KEY_2);
             context.waitTicks(30);
             context.takeScreenshot("3-axe-in-hand");
+
+            game.getServer().runCommand("give @a minecraft:arrow 16");
+            context.getInput().pressKey(InputConstants.KEY_8);
+            context.waitTicks(20);
+            context.getInput().holdMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+            context.waitTicks(30);
+            context.takeScreenshot("5-bow-drawn");
+            context.getInput().releaseMouse(InputConstants.MOUSE_BUTTON_RIGHT);
+            context.getInput().pressKey(InputConstants.KEY_6);
+            context.waitTicks(30);
+            context.takeScreenshot("6-spear-in-hand");
 
             context.runOnClient(client -> GearConfig.setEnabled(false));
             context.waitTicks(10);
